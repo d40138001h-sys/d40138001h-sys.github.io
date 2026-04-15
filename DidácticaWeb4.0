@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DidácticaWeb4.0 – Plataforma Docente CNEB Perú</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #C0392B;
+    --rojo-claro: #E74C3C;
+    --rojo-suave: #FADBD8;
+    --blanco: #FFFAF8;
+    --crema: #FDF6EC;
+    --ocre: #F39C12;
+    --ocre-suave: #FEF9E7;
+    --verde: #1A7A4A;
+    --verde-suave: #D5F5E3;
+    --gris-texto: #2C2C2A;
+    --gris-claro: #F5F3EF;
+    --gris-borde: rgba(0,0,0,0.12);
+    --sombra: 0 2px 16px rgba(0,0,0,0.08);
+    --radio: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--gris-texto);
+    line-height: 1.7;
+  }
+
+  /* ========== HEADER ========== */
+  header {
+    background: linear-gradient(135deg, var(--rojo) 0%, #8B1A1A 50%, #2C1810 100%);
+    color: #fff;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-escudo {
+    width: 52px;
+    height: 52px;
+    background: var(--ocre);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--rojo);
+    border: 2px solid rgba(255,255,255,0.4);
+    flex-shrink: 0;
+  }
+
+  .logo-texto h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .logo-texto span {
+    font-size: 11px;
+    opacity: 0.8;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .header-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 24px;
+    overflow-x: auto;
+  }
+
+  nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  nav a:hover, nav a.active {
+    color: #fff;
+    border-bottom-color: var(--ocre);
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: var(--crema);
+    padding: 56px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(192,57,43,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(243,156,18,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--rojo-suave);
+    color: var(--rojo);
+    border-radius: 20px;
+    padding: 5px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    color: var(--gris-texto);
+    line-height: 1.2;
+    max-width: 700px;
+    margin: 0 auto 16px;
+  }
+
+  .hero h2 em {
+    color: var(--rojo);
+    font-style: normal;
+  }
+
+  .hero p {
+    color: #555;
+    max-width: 580px;
+    margin: 0 auto 28px;
+    font-size: 16px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--rojo);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover { background: #A93226; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(192,57,43,0.3); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--rojo);
+    border: 2px solid var(--rojo);
+    border-radius: 8px;
+    padding: 11px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover { background: var(--rojo-suave); }
+
+  /* ========== LAYOUT ========== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  section { padding: 48px 0; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gris-texto);
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+
+  .section-divider {
+    width: 48px;
+    height: 3px;
+    background: var(--rojo);
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+
+  /* ========== NIVELES ========== */
+  .niveles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .nivel-card {
+    background: #fff;
+    border-radius: var(--radio);
+    border: 1.5px solid var(--gris-borde);
+    padding: 24px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nivel-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .nivel-card.inicial::before { background: #E67E22; }
+  .nivel-card.primaria::before { background: var(--verde); }
+  .nivel-card.secundaria::before { background: var(--rojo); }
+
+  .nivel-card:hover { transform: translateY(-3px); box-shadow: var(--sombra); border-color: var(--rojo); }
+  .nivel-card.activo { border-color: var(--rojo); box-shadow: 0 0 0 3px var(--rojo-suave); }
+
+  .nivel-card .icono { font-size: 36px; margin-bottom: 12px; }
+  .nivel-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .nivel-card p { font-size: 12px; color: #888; }
+
+  /* ========== IA GENERADOR ========== */
+  .ia-panel {
+    background: #fff;
+    border-radius: 16px;
+    border: 1.5px solid var(--gris-borde);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+  }
+
+  .ia-tabs {
+    display: flex;
+    background: var(--gris-claro);
+    border-bottom: 1px solid var(--gris-borde);
+    overflow-x: auto;
+  }
+
+  .ia-tab {
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Sans', sans-serif;
+    color: #666;
+  }
+
+  .ia-tab.activo {
+    background: #fff;
+    color: var(--rojo);
+    border-bottom-color: var(--rojo);
+    font-weight: 600;
+  }
+
+  .ia-contenido {
+    padding: 28px;
+  }
+
+  .ia-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .ia-form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .ia-form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #555;
+  }
+
+  .ia-form-group select,
+  .ia-form-group input,
+  .ia-form-group textarea {
+    border: 1.5px solid var(--gris-borde);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--gris-texto);
+    background: var(--blanco);
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .ia-form-group select:focus,
+  .ia-form-group input:focus,
+  .ia-form-group textarea:focus {
+    outline: none;
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 3px var(--rojo-suave);
+  }
+
+  .ia-form-group textarea { resize: vertical; min-height: 80px; }
+
+  .generar-btn {
+    background: var(--rojo);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .generar-btn:hover { background: #A93226; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(192,57,43,0.3); }
+  .generar-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* OUTPUT */
+  #output-area {
+    margin-top: 24px;
+    display: none;
+  }
+
+  .output-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: gap;
+    gap: 12px;
+  }
+
+  .output-header h3 { font-size: 16px; font-weight: 600; }
+
+  .output-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .btn-accion {
+    background: var(--gris-claro);
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-accion:hover { background: #e8e4de; }
+  .btn-accion.imprimir { background: var(--verde-suave); color: var(--verde); border-color: rgba(26,122,74,0.2); }
+  .btn-accion.imprimir:hover { background: #C8ECD9; }
+  .btn-accion.descargar { background: var(--ocre-suave); color: #B7770D; border-color: rgba(183,119,13,0.2); }
+  .btn-accion.descargar:hover { background: #FDEDB3; }
+
+  #documento-generado {
+    background: #fff;
+    border: 1.5px solid var(--gris-borde);
+    border-radius: var(--radio);
+    padding: 32px;
+    font-size: 14px;
+    line-height: 1.8;
+    max-height: 600px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+  }
+
+  #documento-generado h2 { font-family: 'Playfair Display', serif; font-size: 20px; margin: 0 0 12px; color: var(--rojo); }
+  #documento-generado h3 { font-size: 16px; font-weight: 600; margin: 16px 0 8px; color: var(--gris-texto); }
+  #documento-generado .campo { margin-bottom: 10px; }
+  #documento-generado strong { color: var(--gris-texto); }
+
+  .cargando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 40px;
+    color: #888;
+    font-style: italic;
+  }
+
+  .spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--rojo-suave);
+    border-top-color: var(--rojo);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ========== RECURSOS GRID ========== */
+  .recursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .recurso-card {
+    background: #fff;
+    border-radius: var(--radio);
+    border: 1px solid var(--gris-borde);
+    padding: 20px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .recurso-card:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+
+  .recurso-icono {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  .recurso-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .recurso-card p { font-size: 13px; color: #777; line-height: 1.5; }
+
+  .recurso-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 10px;
+  }
+
+  /* ========== AREAS ========== */
+  .areas-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .area-chip {
+    background: var(--gris-claro);
+    border: 1px solid var(--gris-borde);
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .area-chip:hover, .area-chip.activo {
+    background: var(--rojo);
+    color: #fff;
+    border-color: var(--rojo);
+  }
+
+  /* ========== FAQ ========== */
+  .faq-item {
+    border-bottom: 1px solid var(--gris-borde);
+    padding: 16px 0;
+  }
+
+  .faq-pregunta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    gap: 12px;
+  }
+
+  .faq-respuesta {
+    display: none;
+    padding-top: 12px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .faq-respuesta.visible { display: block; }
+
+  .faq-chevron { transition: transform 0.2s; font-style: normal; }
+  .faq-chevron.abierto { transform: rotate(180deg); }
+
+  /* ========== ENLACES MINEDU ========== */
+  .enlaces-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .enlace-card {
+    background: #fff;
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radio);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+
+  .enlace-card:hover { border-color: var(--rojo); box-shadow: 0 2px 12px rgba(192,57,43,0.1); }
+
+  .enlace-card .icono { font-size: 28px; flex-shrink: 0; }
+  .enlace-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .enlace-card p { font-size: 12px; color: #888; }
+
+  /* ========== COMUNIDAD ========== */
+  .comunidad-form {
+    background: #fff;
+    border: 1.5px solid var(--gris-borde);
+    border-radius: var(--radio);
+    padding: 24px;
+    margin-bottom: 28px;
+  }
+
+  .post-item {
+    border-bottom: 1px solid var(--gris-borde);
+    padding: 16px 0;
+  }
+
+  .post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--rojo);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .post-autor { font-weight: 600; font-size: 14px; }
+  .post-fecha { font-size: 12px; color: #999; }
+  .post-texto { font-size: 14px; color: #555; line-height: 1.6; }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: #1C1C1A;
+    color: rgba(255,255,255,0.8);
+    padding: 40px 24px 24px;
+    margin-top: 0;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto 32px;
+  }
+
+  .footer-col h4 {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-col p, .footer-col a {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    display: block;
+  }
+
+  .footer-col a:hover { color: var(--ocre); }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .footer-creador {
+    background: linear-gradient(135deg, var(--rojo), var(--ocre));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+  }
+
+  .footer-ie {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .header-badges { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .ia-form-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 16px 28px; }
+    section { padding: 36px 0; }
+  }
+
+  /* ========== ALERTAS ========== */
+  .alerta {
+    background: var(--ocre-suave);
+    border-left: 4px solid var(--ocre);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #7D6608;
+    margin-bottom: 20px;
+  }
+
+  /* Scroll suave */
+  html { scroll-behavior: smooth; }
+
+  .seccion-alt { background: var(--gris-claro); }
+
+  @media print {
+    header, nav, .ia-panel, .hero-btns, .output-acciones { display: none !important; }
+    #documento-generado { max-height: none; border: none; padding: 0; }
+    body { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <div class="header-top">
+    <div class="logo-wrap">
+      <div class="logo-escudo">D4</div>
+      <div class="logo-texto">
+        <h1>DidácticaWeb<sup style="font-size:14px; font-family:'DM Sans'">4.0</sup></h1>
+        <span>Plataforma Docente · MINEDU · CNEB Perú</span>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge">✓ Alineado al CNEB</span>
+      <span class="badge">🤖 IA Integrada</span>
+      <span class="badge">🇵🇪 Perú</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#inicio" class="active">Inicio</a>
+    <a href="#generador">Generador IA</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#areas">Áreas Curriculares</a>
+    <a href="#tutoriales">Tutoriales</a>
+    <a href="#faq">FAQ – CNEB</a>
+    <a href="#minedu">Links MINEDU</a>
+    <a href="#comunidad">Comunidad</a>
+    <a href="#contacto">Soporte</a>
+  </nav>
+</header>
+
+<!-- ========== HERO ========== -->
+<section id="inicio" class="hero">
+  <div class="hero-tag">🎓 Herramienta oficial para docentes peruanos</div>
+  <h2>Planifica mejor, <em>enseña</em> con el CNEB</h2>
+  <p>Genera sesiones de aprendizaje, unidades didácticas, fichas de trabajo, rúbricas e instrumentos de evaluación alineados al Currículo Nacional de Educación Básica — en segundos.</p>
+  <div class="hero-btns">
+    <a href="#generador" class="btn-primary">⚡ Generar con IA</a>
+    <a href="#recursos" class="btn-secondary">📚 Ver recursos</a>
+  </div>
+</section>
+
+<!-- ========== NIVELES ========== -->
+<section id="niveles">
+  <div class="container">
+    <div class="section-divider"></div>
+    <h2 class="section-title">Selecciona tu nivel educativo</h2>
+    <p class="section-sub">Todos los recursos y generaciones de IA están personalizados por nivel y ciclo.</p>
+    <div class="niveles-grid">
+      <div class="nivel-card inicial activo" onclick="selectNivel(this,'Inicial')">
+        <div class="icono">🌱</div>
+        <h3>Educación Inicial</h3>
+        <p>Ciclos I y II · 0–5 años</p>
+      </div>
+      <div class="nivel-card primaria" onclick="selectNivel(this,'Primaria')">
+        <div class="icono">📖</div>
+        <h3>Educación Primaria</h3>
+        <p>Ciclos III, IV y V · 6–11 años</p>
+      </div>
+      <div class="nivel-card secundaria" onclick="selectNivel(this,'Secundaria')">
+        <div class="icono">🎓</div>
+        <h3>Educación Secundaria</h3>
+        <p>Ciclos VI y VII · 12–17 años</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GENERADOR IA ========== -->
+<section id="generador" class="seccion-alt">
+  <div class="container">
+    <div class="section-divider"></div>
+    <h2 class="section-title">Generador con Inteligencia Artificial</h2>
+    <p class="section-sub">Crea documentos pedagógicos completos, alineados al CNEB y formato MINEDU, en segundos.</p>
+
+    <div class="ia-panel">
+      <div class="ia-tabs">
+        <button class="ia-tab activo" onclick="seleccionarDoc(this,'sesion')">📝 Sesión de Aprendizaje</button>
+        <button class="ia-tab" onclick="seleccionarDoc(this,'unidad')">📋 Unidad Didáctica</button>
+        <button class="ia-tab" onclick="seleccionarDoc(this,'proyecto')">🚀 Proyecto de Aprendizaje</button>
+        <button class="ia-tab" onclick="seleccionarDoc(this,'rubrica')">📊 Rúbrica de Evaluación</button>
+        <button class="ia-tab" onclick="seleccionarDoc(this,'ficha')">📄 Ficha de Trabajo</button>
+        <button class="ia-tab" onclick="seleccionarDoc(this,'instrumento')">✅ Instrumento Evaluación</button>
+      </div>
+      <div class="ia-contenido">
+        <div class="alerta">
+          💡 <strong>Consejo:</strong> Completa todos los campos para obtener un documento más preciso y alineado al CNEB. Los documentos siguen el formato oficial del MINEDU.
+        </div>
+
+        <div class="ia-form-grid">
+          <div class="ia-form-group">
+            <label>Nivel educativo</label>
+            <select id="inp-nivel">
+              <option>Inicial – Ciclo I (0–2 años)</option>
+              <option>Inicial – Ciclo II (3–5 años)</option>
+              <option>Primaria – Ciclo III (1°–2°)</option>
+              <option>Primaria – Ciclo IV (3°–4°)</option>
+              <option selected>Primaria – Ciclo V (5°–6°)</option>
+              <option>Secundaria – Ciclo VI (1°–2°)</option>
+              <option>Secundaria – Ciclo VII (3°–5°)</option>
+            </select>
+          </div>
+          <div class="ia-form-group">
+            <label>Área curricular</label>
+            <select id="inp-area">
+              <option>Comunicación</option>
+              <option>Matemática</option>
+              <option>Ciencia y Tecnología</option>
+              <option>Personal Social</option>
+              <option>Arte y Cultura</option>
+              <option>Educación Física</option>
+              <option>Educación Religiosa</option>
+              <option>Inglés como Lengua Extranjera</option>
+              <option>Tutoría y Orientación Educativa</option>
+            </select>
+          </div>
+          <div class="ia-form-group">
+            <label>Duración / Semanas</label>
+            <input type="text" id="inp-duracion" placeholder="Ej: 90 minutos / 4 semanas" value="90 minutos">
+          </div>
+          <div class="ia-form-group">
+            <label>Enfoque / Situación significativa</label>
+            <input type="text" id="inp-situacion" placeholder="Ej: Contaminación del río local">
+          </div>
+        </div>
+
+        <div class="ia-form-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="ia-form-group">
+            <label>Competencias a desarrollar</label>
+            <textarea id="inp-competencias" placeholder="Ej: Se comunica oralmente en su lengua materna&#10;Lee diversos tipos de textos escritos"></textarea>
+          </div>
+          <div class="ia-form-group">
+            <label>Contexto / Institución educativa</label>
+            <textarea id="inp-contexto" placeholder="Ej: IE rural, zona andina, estudiantes bilingües, acceso limitado a tecnología..."></textarea>
+          </div>
+        </div>
+
+        <button class="generar-btn" id="btn-generar" onclick="generarDocumento()">
+          <span id="btn-texto">⚡ Generar documento con IA</span>
+        </button>
+
+        <div id="output-area">
+          <div class="output-header">
+            <h3 id="output-titulo">📄 Documento generado</h3>
+            <div class="output-acciones">
+              <button class="btn-accion" onclick="copiarTexto()">📋 Copiar</button>
+              <button class="btn-accion imprimir" onclick="imprimirDocumento()">🖨️ Imprimir</button>
+              <button class="btn-accion descargar" onclick="descargarDocumento()">⬇️ Descargar</button>
+            </div>
+          </div>
+          <div id="documento-generado"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RECURSOS ========== -->
+<section id="recursos">
+  <div class="container">
+    <div class="section-divider"></div>
+    <h2 class="section-title">Biblioteca de Recursos CNEB</h2>
+    <p class="section-sub">Materiales, modelos y herramientas alineados al Currículo Nacional vigente.</p>
+    <div class="recursos-grid">
+      <div class="recurso-card" onclick="usarRecurso('Programación Anual')">
+        <div class="recurso-icono" style="background:#FADBD8;">📅</div>
+        <h4>Programación Anual</h4>
+        <p>Modelo de programación anual por nivel, área y ciclo siguiendo el CNEB.</p>
+        <span class="recurso-tag" style="background:#FADBD8; color:#922B21;">CNEB 2024</span>
+      </div>
+      <div class="recurso-card" onclick="usarRecurso('Sesiones modelo')">
+        <div class="recurso-icono" style="background:#D5F5E3;">📝</div>
+        <h4>Sesiones Modelo</h4>
+        <p>Colección de sesiones de aprendizaje listas para adaptar y usar.</p>
+        <span class="recurso-tag" style="background:#D5F5E3; color:#1A5C38;">Todas las áreas</span>
+      </div>
+      <div class="recurso-card" onclick="usarRecurso('Rúbricas por competencia')">
+        <div class="recurso-icono" style="background:#FEF9E7;">📊</div>
+        <h4>Rúbricas por Competencia</h4>
+        <p>Rúbricas analíticas con descriptores para cada nivel de desempeño.</p>
+        <span class="recurso-tag" style="background:#FEF9E7; color:#9A6610;">Evaluación</span>
+      </div>
+      <div class="recurso-card" onclick="usarRecurso('Listas de cotejo')">
+        <div class="recurso-icono" style="background:#EBF5FB;">✅</div>
+        <h4>Listas de Cotejo</h4>
+        <p>Instrumentos de evaluación formativa para seguimiento del aprendizaje.</p>
+        <span class="recurso-tag" style="background:#EBF5FB; color:#1A5276;">Instrumentos</span>
+      </div>
+      <div class="recurso-card" onclick="usarRecurso('Fichas de trabajo')">
+        <div class="recurso-icono" style="background:#F5EEF8;">📄</div>
+        <h4>Fichas de Trabajo</h4>
+        <p>Fichas imprimibles para estudiantes con actividades por competencia.</p>
+        <span class="recurso-tag" style="background:#F5EEF8; color:#6C3483;">Imprimibles</span>
+      </div>
+      <div class="recurso-card" onclick="usarRecurso('Orientaciones metodológicas')">
+        <div class="recurso-icono" style="background:#E8F8F5;">🧭</div>
+        <h4>Orientaciones Metodológicas</h4>
+        <p>Enfoque por competencias, estrategias didácticas y ejemplos prácticos.</p>
+        <span class="recurso-tag" style="background:#E8F8F5; color:#0E6655;">Metodología</span>
+      </div>
+      <div class="recurso-card" onclick="usarRecurso('Unidades didácticas modelo')">
+        <div class="recurso-icono" style="background:#FDEDEC;">📋</div>
+        <h4>Unidades Didácticas</h4>
+        <p>Modelos completos de unidades didácticas con situaciones significativas.</p>
+        <span class="recurso-tag" style="background:#FDEDEC; color:#C0392B;">Por bimestre</span>
+      </div>
+      <div class="recurso-card" onclick="usarRecurso('Proyectos de aprendizaje')">
+        <div class="recurso-icono" style="background:#FEF0E7;">🚀</div>
+        <h4>Proyectos de Aprendizaje</h4>
+        <p>Diseños de proyectos interdisciplinarios con productos finales.</p>
+        <span class="recurso-tag" style="background:#FEF0E7; color:#9A4B0A;">ABP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ÁREAS CURRICULARES ========== -->
+<section id="areas" class="seccion-alt">
+  <div class="container">
+    <div class="section-divider"></div>
+    <h2 class="section-title">Áreas Curriculares del CNEB</h2>
+    <p class="section-sub">Explora materiales, competencias y desempeños por área. Haz clic para generar recursos específicos.</p>
+    <div class="areas-lista">
+      <span class="area-chip activo" onclick="toggleArea(this)">📖 Comunicación</span>
+      <span class="area-chip" onclick="toggleArea(this)">🔢 Matemática</span>
+      <span class="area-chip" onclick="toggleArea(this)">🔬 Ciencia y Tecnología</span>
+      <span class="area-chip" onclick="toggleArea(this)">🌍 Personal Social</span>
+      <span class="area-chip" onclick="toggleArea(this)">🎨 Arte y Cultura</span>
+      <span class="area-chip" onclick="toggleArea(this)">⚽ Educación Física</span>
+      <span class="area-chip" onclick="toggleArea(this)">✝️ Educación Religiosa</span>
+      <span class="area-chip" onclick="toggleArea(this)">🌐 Inglés</span>
+      <span class="area-chip" onclick="toggleArea(this)">💬 Tutoría</span>
+    </div>
+    <div id="area-info" style="background:#fff; border:1px solid var(--gris-borde); border-radius:var(--radio); padding:24px;">
+      <h3 style="font-size:18px; margin-bottom:12px; color:var(--rojo);">📖 Comunicación</h3>
+      <p style="color:#555; font-size:14px; margin-bottom:16px;">El área de Comunicación contribuye al desarrollo del lenguaje oral y escrito. Los estudiantes aprenden a comunicarse en diferentes situaciones comunicativas, para distintos propósitos y con variadas intenciones.</p>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:12px;">
+        <div style="background:var(--gris-claro); border-radius:8px; padding:14px;">
+          <strong style="font-size:13px; display:block; margin-bottom:6px;">✅ Competencias principales</strong>
+          <p style="font-size:13px; color:#666; line-height:1.6;">• Se comunica oralmente<br>• Lee diversos textos<br>• Escribe diversos textos<br>• Interactúa en lengua extranjera</p>
+        </div>
+        <div style="background:var(--gris-claro); border-radius:8px; padding:14px;">
+          <strong style="font-size:13px; display:block; margin-bottom:6px;">📚 Enfoques transversales</strong>
+          <p style="font-size:13px; color:#666; line-height:1.6;">• Enfoque comunicativo<br>• Práctica social del lenguaje<br>• Situaciones comunicativas reales<br>• Pensamiento crítico</p>
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:16px; font-size:13px; padding:10px 22px;" onclick="document.getElementById('inp-area').value='Comunicación'; document.getElementById('generador').scrollIntoView();">⚡ Generar sesión de Comunicación</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TUTORIALES ========== -->
+<section id="tutoriales">
+  <div class="container">
+    <div class="section-divider"></div>
+    <h2 class="section-title">Tutoriales en video</h2>
+    <p class="section-sub">Aprende a usar la plataforma y domina la planificación curricular con el CNEB.</p>
+    <div class="recursos-grid">
+      <div class="recurso-card">
+        <div class="recurso-icono" style="background:#FADBD8; font-size:28px;">▶️</div>
+        <h4>Cómo generar una sesión con IA</h4>
+        <p>Paso a paso para crear sesiones de aprendizaje completas en minutos.</p>
+        <span class="recurso-tag" style="background:#FADBD8; color:#922B21;">5 min</span>
+      </div>
+      <div class="recurso-card">
+        <div class="recurso-icono" style="background:#D5F5E3; font-size:28px;">▶️</div>
+        <h4>Planificación anual con el CNEB</h4>
+        <p>Cómo articular la programación anual con las competencias del CNEB.</p>
+        <span class="recurso-tag" style="background:#D5F5E3; color:#1A5C38;">12 min</span>
+      </div>
+      <div class="recurso-card">
+        <div class="recurso-icono" style="background:#FEF9E7; font-size:28px;">▶️</div>
+        <h4>Evaluación formativa en aula</h4>
+        <p>Técnicas e instrumentos de evaluación alineados al CNEB.</p>
+        <span class="recurso-tag" style="background:#FEF9E7; color:#9A6610;">8 min</span>
+      </div>
+      <div class="recurso-card">
+        <div class="recurso-icono" style="background:#EBF5FB; font-size:28px;">▶️</div>
+        <h4>Proyectos de aprendizaje ABP</h4>
+        <p>Diseño e implementación de proyectos interdisciplinarios.</p>
+        <span class="recurso-tag" style="background:#EBF5FB; color:#1A5276;">15 min</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq" class="seccion-alt">
+  <div class="container">
+    <div class="section-divider"></div>
+    <h2 class="section-title">Preguntas frecuentes – CNEB</h2>
+    <p class="section-sub">Respuestas a las dudas más comunes sobre la planificación curricular y el CNEB.</p>
+    <div id="faq-lista">
+      <div class="faq-item">
+        <div class="faq-pregunta" onclick="toggleFaq(this)">
+          <span>¿Qué es el CNEB y cuáles son sus fundamentos?</span>
+          <em class="faq-chevron">▾</em>
+        </div>
+        <div class="faq-respuesta">El Currículo Nacional de Educación Básica (CNEB) es el documento de política educativa que orienta el proceso pedagógico en el Perú. Está basado en el enfoque por competencias, donde se prioriza el saber hacer en contextos significativos. Define los estándares de aprendizaje en progresiones para cada ciclo y los desempeños precisados por grado.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-pregunta" onclick="toggleFaq(this)">
+          <span>¿Cuál es la diferencia entre competencia, capacidad y desempeño?</span>
+          <em class="faq-chevron">▾</em>
+        </div>
+        <div class="faq-respuesta"><strong>Competencia:</strong> Facultad para combinar capacidades con el fin de lograr un propósito en una situación determinada.<br><strong>Capacidad:</strong> Recursos que el estudiante usa para actuar de manera competente (conocimientos, habilidades, actitudes).<br><strong>Desempeño:</strong> Descripción específica de lo que hacen los estudiantes respecto a los niveles de desarrollo de las competencias.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-pregunta" onclick="toggleFaq(this)">
+          <span>¿Cómo se estructura una sesión de aprendizaje según el CNEB?</span>
+          <em class="faq-chevron">▾</em>
+        </div>
+        <div class="faq-respuesta">Una sesión de aprendizaje tiene tres momentos: <strong>Inicio</strong> (motivación, saberes previos, conflicto cognitivo), <strong>Desarrollo</strong> (actividades con los procesos didácticos del área) y <strong>Cierre</strong> (metacognición y transferencia). Debe incluir competencias, capacidades, desempeños, criterios de evaluación, estrategias/actividades, recursos y tiempo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-pregunta" onclick="toggleFaq(this)">
+          <span>¿Qué son los enfoques transversales del CNEB?</span>
+          <em class="faq-chevron">▾</em>
+        </div>
+        <div class="faq-respuesta">Son perspectivas sobre las personas, su relación con los demás, con el entorno y el espacio que orientan la práctica pedagógica. Los enfoques son: Derechos, Inclusión y atención a la diversidad, Intercultural, Igualdad de género, Ambiental, Orientación al bien común, y Búsqueda de la excelencia.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-pregunta" onclick="toggleFaq(this)">
+          <span>¿Cuántas competencias tiene el CNEB?</span>
+          <em class="faq-chevron">▾</em>
+        </div>
+        <div class="faq-respuesta">El CNEB establece <strong>31 competencias</strong> distribuidas en las diferentes áreas curriculares para la Educación Básica Regular. Estas competencias están articuladas de manera coherente para contribuir al desarrollo integral del estudiante y al logro del Perfil de Egreso.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-pregunta" onclick="toggleFaq(this)">
+          <span>¿Qué es la evaluación formativa y cómo se implementa?</span>
+          <em class="faq-chevron">▾</em>
+        </div>
+        <div class="faq-respuesta">La evaluación formativa es un proceso continuo durante el aprendizaje. Se implementa mediante: retroalimentación oportuna y descriptiva, uso de criterios de evaluación claros compartidos con los estudiantes, instrumentos variados (rúbricas, listas de cotejo, diarios de aprendizaje) y valoración del progreso, no solo del resultado final.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ENLACES MINEDU ========== -->
+<section id="minedu">
+  <div class="container">
+    <div class="section-divider"></div>
+    <h2 class="section-title">Recursos oficiales del MINEDU</h2>
+    <p class="section-sub">Accede directamente a los documentos y plataformas del Ministerio de Educación del Perú.</p>
+    <div class="enlaces-grid">
+      <a href="https://www.minedu.gob.pe" target="_blank" class="enlace-card">
+        <span class="icono">🏛️</span>
+        <div><h4>Portal MINEDU</h4><p>Sitio oficial del Ministerio de Educación</p></div>
+      </a>
+      <a href="https://www.minedu.gob.pe/curriculo/" target="_blank" class="enlace-card">
+        <span class="icono">📚</span>
+        <div><h4>CNEB en línea</h4><p>Currículo Nacional de Educación Básica</p></div>
+      </a>
+      <a href="https://recursos.perueduca.pe" target="_blank" class="enlace-card">
+        <span class="icono">💻</span>
+        <div><h4>PerúEduca</h4><p>Plataforma de recursos educativos digitales</p></div>
+      </a>
+      <a href="https://www.gob.pe/minedu" target="_blank" class="enlace-card">
+        <span class="icono">📋</span>
+        <div><h4>Normas y Directivas</h4><p>Disposiciones legales y normativas vigentes</p></div>
+      </a>
+      <a href="https://www.minedu.gob.pe/opyc/index.php" target="_blank" class="enlace-card">
+        <span class="icono">📊</span>
+        <div><h4>Estadísticas Educativas</h4><p>Datos del sistema educativo peruano</p></div>
+      </a>
+      <a href="https://www.minedu.gob.pe/normatividad/reglamentos/DisenoCurricularNacional.pdf" target="_blank" class="enlace-card">
+        <span class="icono">📄</span>
+        <div><h4>DCN – Documento Base</h4><p>Diseño Curricular Nacional en PDF</p></div>
+      </a>
+      <a href="https://www.minedu.gob.pe/comunicado/noticias/" target="_blank" class="enlace-card">
+        <span class="icono">📣</span>
+        <div><h4>Comunicados Oficiales</h4><p>Noticias y anuncios del MINEDU</p></div>
+      </a>
+      <a href="https://planifica.net" target="_blank" class="enlace-card">
+        <span class="icono">🗓️</span>
+        <div><h4>Planifica.net</h4><p>Plataforma de planificación curricular de referencia</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMUNIDAD ========== -->
+<section id="comunidad" class="seccion-alt">
+  <div class="container">
+    <div class="section-divider"></div>
+    <h2 class="section-title">Comunidad Docente</h2>
+    <p class="section-sub">Comparte experiencias, estrategias y recursos con docentes de todo el Perú.</p>
+
+    <div class="comunidad-form">
+      <h3 style="font-size:15px; margin-bottom:14px; font-weight:600;">✍️ Comparte una experiencia pedagógica</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+        <input type="text" id="form-nombre" placeholder="Tu nombre y región" style="border:1.5px solid var(--gris-borde); border-radius:8px; padding:10px 12px; font-family:'DM Sans'; font-size:14px; background:var(--blanco);">
+        <select id="form-area" style="border:1.5px solid var(--gris-borde); border-radius:8px; padding:10px 12px; font-family:'DM Sans'; font-size:14px; background:var(--blanco);">
+          <option>Área curricular...</option>
+          <option>Comunicación</option>
+          <option>Matemática</option>
+          <option>Ciencia y Tecnología</option>
+          <option>Personal Social</option>
+        </select>
+      </div>
+      <textarea id="form-mensaje" placeholder="Comparte tu experiencia, estrategia o pregunta con la comunidad docente..." style="width:100%; border:1.5px solid var(--gris-borde); border-radius:8px; padding:12px; font-family:'DM Sans'; font-size:14px; background:var(--blanco); resize:vertical; min-height:80px; margin-bottom:12px;"></textarea>
+      <button class="btn-primary" style="font-size:13px; padding:10px 24px;" onclick="publicar()">Publicar experiencia</button>
+    </div>
+
+    <div id="posts-lista">
+      <div class="post-item">
+        <div class="post-header">
+          <div class="avatar">MR</div>
+          <div><div class="post-autor">María Quispe – Puno</div><div class="post-fecha">Hace 2 días</div></div>
+        </div>
+        <p class="post-texto">Compartiendo mi experiencia con Proyectos de Aprendizaje en 4° de primaria: usé la situación significativa del "Carnaval puneño" para trabajar Comunicación y Personal Social simultáneamente. Los estudiantes investigaron, escribieron y expusieron. ¡Resultados excelentes! 🎉</p>
+      </div>
+      <div class="post-item">
+        <div class="post-header">
+          <div class="avatar" style="background:var(--verde);">JC</div>
+          <div><div class="post-autor">Juan Carlos Mamani – Cusco</div><div class="post-fecha">Hace 5 días</div></div>
+        </div>
+        <p class="post-texto">Generé mi programación anual de Matemática usando el generador IA de esta plataforma y me ahorré más de 3 horas de trabajo. Las competencias y desempeños salieron perfectamente alineados al CNEB. Muy recomendable para todos los colegas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOPORTE ========== -->
+<section id="contacto">
+  <div class="container">
+    <div class="section-divider"></div>
+    <h2 class="section-title">Soporte técnico</h2>
+    <p class="section-sub">¿Tienes problemas con la plataforma? Contáctanos y te ayudaremos.</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:20px;">
+      <div class="recurso-card" style="text-align:center;">
+        <div class="recurso-icono" style="background:#FADBD8; margin:0 auto 12px;">📧</div>
+        <h4>Correo electrónico</h4>
+        <p>soporte@didacticaweb4.pe</p>
+        <p style="font-size:12px; color:#aaa; margin-top:4px;">Respuesta en 24-48 horas</p>
+      </div>
+      <div class="recurso-card" style="text-align:center;">
+        <div class="recurso-icono" style="background:#D5F5E3; margin:0 auto 12px;">💬</div>
+        <h4>Chat de soporte</h4>
+        <p>Lunes a viernes 8am – 6pm</p>
+        <button class="btn-primary" style="font-size:13px; padding:10px 20px; margin-top:10px;" onclick="alert('Chat de soporte activado. Un asesor te atenderá en breve.')">Iniciar chat</button>
+      </div>
+      <div class="recurso-card" style="text-align:center;">
+        <div class="recurso-icono" style="background:#FEF9E7; margin:0 auto 12px;">📱</div>
+        <h4>WhatsApp docente</h4>
+        <p>+51 900 000 000</p>
+        <p style="font-size:12px; color:#aaa; margin-top:4px;">Solo consultas pedagógicas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+        <div style="width:40px; height:40px; background:var(--ocre); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; color:#fff; flex-shrink:0;">D4</div>
+        <div style="font-family:'Playfair Display', serif; font-size:18px; color:#fff;">DidácticaWeb4.0</div>
+      </div>
+      <p>Plataforma de apoyo integral para la planificación curricular de docentes peruanos, alineada al Currículo Nacional de Educación Básica (CNEB) del MINEDU.</p>
+      <p style="margin-top:8px;">Facilitando el cumplimiento de los lineamientos del CNEB y reduciendo el tiempo de preparación de materiales educativos.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Recursos</h4>
+      <a href="#generador">Generador IA</a>
+      <a href="#recursos">Biblioteca CNEB</a>
+      <a href="#areas">Áreas Curriculares</a>
+      <a href="#tutoriales">Tutoriales</a>
+      <a href="#faq">FAQ – CNEB</a>
+    </div>
+    <div class="footer-col">
+      <h4>Institucional</h4>
+      <a href="https://www.minedu.gob.pe" target="_blank">MINEDU</a>
+      <a href="https://www.minedu.gob.pe/curriculo/" target="_blank">CNEB oficial</a>
+      <a href="https://recursos.perueduca.pe" target="_blank">PerúEduca</a>
+      <a href="#contacto">Soporte técnico</a>
+      <a href="#comunidad">Comunidad docente</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-creador">Lic. PERCY TAPIA AYMARA</div>
+    <div class="footer-ie">Profesor de la IE N° 50273 VIRGEN DEL CARMEN – SANTA TERESA – LA CONVENCIÓN</div>
+    <div class="footer-ie" style="color:rgba(255,255,255,0.4);">PIP · Promotor de Innovación Pedagógica</div>
+    <div class="footer-copy">© 2024 DidácticaWeb4.0 · Todos los derechos reservados · Alineado al CNEB y normativas educativas MINEDU – Perú 🇵🇪</div>
+  </div>
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+const GEMINI_API_KEY = 'AIzaSyAL4LOR7ENJa180mSkxdYK85znekgCEBQs';
+let tipoDocumento = 'sesion';
+let nivelSeleccionado = 'Inicial';
+
+function selectNivel(card, nivel) {
+  document.querySelectorAll('.nivel-card').forEach(c => c.classList.remove('activo'));
+  card.classList.add('activo');
+  nivelSeleccionado = nivel;
+  const sel = document.getElementById('inp-nivel');
+  if (nivel === 'Inicial') sel.selectedIndex = 1;
+  else if (nivel === 'Primaria') sel.selectedIndex = 4;
+  else sel.selectedIndex = 6;
+}
+
+function seleccionarDoc(tab, tipo) {
+  document.querySelectorAll('.ia-tab').forEach(t => t.classList.remove('activo'));
+  tab.classList.add('activo');
+  tipoDocumento = tipo;
+}
+
+const nombresDoc = {
+  sesion: 'Sesión de Aprendizaje',
+  unidad: 'Unidad Didáctica',
+  proyecto: 'Proyecto de Aprendizaje',
+  rubrica: 'Rúbrica de Evaluación',
+  ficha: 'Ficha de Trabajo',
+  instrumento: 'Instrumento de Evaluación'
+};
+
+function buildPrompt() {
+  const nivel = document.getElementById('inp-nivel').value;
+  const area = document.getElementById('inp-area').value;
+  const duracion = document.getElementById('inp-duracion').value;
+  const situacion = document.getElementById('inp-situacion').value;
+  const competencias = document.getElementById('inp-competencias').value;
+  const contexto = document.getElementById('inp-contexto').value;
+  const doc = nombresDoc[tipoDocumento];
+
+  const instruccionBase = `Eres un experto en planificación curricular del sistema educativo peruano. 
+Genera un(a) ${doc} COMPLETO siguiendo ESTRICTAMENTE el formato del MINEDU y el CNEB (Currículo Nacional de Educación Básica) vigente.
+
+DATOS:
+- Nivel/Ciclo: ${nivel}
+- Área curricular: ${area}
+- Duración: ${duracion}
+- Situación significativa: ${situacion || 'Define una situación significativa contextualizada y pertinente'}
+- Competencias indicadas: ${competencias || 'Selecciona las competencias más pertinentes del área'}
+- Contexto: ${contexto || 'Contexto peruano general'}
+
+INSTRUCCIONES CRÍTICAS:
+1. Sigue EXACTAMENTE el formato MINEDU para ${doc}
+2. Incluye TODOS los campos requeridos: institución, grado, área, fecha, duración, docente
+3. Especifica competencias, capacidades, desempeños y criterios de evaluación según CNEB
+4. Los momentos pedagógicos deben tener estrategias didácticas detalladas y actividades específicas
+5. Incluye recursos/materiales y tiempo por actividad
+6. Usa lenguaje pedagógico formal pero accesible
+7. ${tipoDocumento === 'sesion' ? 'AL FINAL incluye una FICHA DE TRABAJO para el estudiante con actividades concretas.' : ''}
+8. Escribe el documento completo en español, con formato claro usando secciones bien delimitadas.`;
+
+  return instruccionBase;
+}
+
+async function generarDocumento() {
+  const btn = document.getElementById('btn-generar');
+  const btnTexto = document.getElementById('btn-texto');
+  const outputArea = document.getElementById('output-area');
+  const doc = document.getElementById('documento-generado');
+
+  btn.disabled = true;
+  btnTexto.innerHTML = '<div class="spinner" style="width:18px;height:18px;border-width:2px;display:inline-block;"></div> Generando con IA...';
+
+  outputArea.style.display = 'block';
+  doc.innerHTML = '<div class="cargando"><div class="spinner"></div> Generando documento con IA... esto puede tomar unos segundos</div>';
+  document.getElementById('output-titulo').textContent = '📄 ' + nombresDoc[tipoDocumento];
+  outputArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  try {
+    const prompt = buildPrompt();
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.7, maxOutputTokens: 4096 }
+        })
+      }
+    );
+
+    if (!resp.ok) throw new Error('Error en la API: ' + resp.status);
+    const data = await resp.json();
+    const texto = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!texto) throw new Error('No se obtuvo respuesta de la IA');
+
+    doc.innerHTML = formatearDocumento(texto);
+    window._docTextoPlano = texto;
+
+  } catch (err) {
+    doc.innerHTML = `<div style="color:#C0392B; padding:20px; text-align:center;">
+      <strong>⚠️ Error al generar el documento</strong><br>
+      <span style="font-size:13px; color:#888;">${err.message}</span><br><br>
+      <span style="font-size:13px;">Verifica tu conexión a internet e intenta nuevamente.</span>
+    </div>`;
+  } finally {
+    btn.disabled = false;
+    btnTexto.innerHTML = '⚡ Generar documento con IA';
+  }
+}
+
+function formatearDocumento(texto) {
+  let html = texto
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/^#{1,2}\s+(.+)$/gm, '<h2>$1</h2>')
+    .replace(/^#{3,4}\s+(.+)$/gm, '<h3>$1</h3>')
+    .replace(/^[-•]\s+(.+)$/gm, '&bull; $1<br>')
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/\n/g, '<br>');
+  return '<p>' + html + '</p>';
+}
+
+function copiarTexto() {
+  const texto = window._docTextoPlano || document.getElementById('documento-generado').innerText;
+  navigator.clipboard.writeText(texto).then(() => alert('✅ Texto copiado al portapapeles'));
+}
+
+function imprimirDocumento() {
+  const contenido = document.getElementById('documento-generado').innerHTML;
+  const ventana = window.open('', '_blank');
+  ventana.document.write(`
+    <!DOCTYPE html><html><head>
+    <meta charset="UTF-8">
+    <title>DidácticaWeb4.0 – Documento CNEB</title>
+    <style>
+      body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.6; padding: 2cm; color: #000; }
+      h2 { font-size: 16pt; color: #C0392B; margin: 16pt 0 8pt; }
+      h3 { font-size: 13pt; font-weight: bold; margin: 12pt 0 6pt; }
+      strong { font-weight: bold; }
+      @page { margin: 2cm; }
+      .header-doc { text-align: center; border-bottom: 2px solid #C0392B; padding-bottom: 12pt; margin-bottom: 20pt; }
+      .footer-doc { text-align: center; font-size: 9pt; color: #666; border-top: 1px solid #ccc; padding-top: 8pt; margin-top: 20pt; }
+    </style>
+    </head><body>
+    <div class="header-doc">
+      <div style="font-size:18pt; font-weight:bold;">DidácticaWeb4.0</div>
+      <div style="font-size:10pt; color:#888;">Plataforma Docente · MINEDU · CNEB Perú</div>
+    </div>
+    ${contenido}
+    <div class="footer-doc">
+      Generado por DidácticaWeb4.0 · Lic. Percy Tapia Aymara · IE N° 50273 Virgen del Carmen – Santa Teresa – La Convención
+    </div>
+    </body></html>
+  `);
+  ventana.document.close();
+  ventana.focus();
+  setTimeout(() => ventana.print(), 500);
+}
+
+function descargarDocumento() {
+  const texto = window._docTextoPlano || document.getElementById('documento-generado').innerText;
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `DidacticaWeb4_${nombresDoc[tipoDocumento].replace(/ /g,'_')}_${new Date().toLocaleDateString('es-PE').replace(/\//g,'-')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function usarRecurso(tipo) {
+  document.getElementById('inp-situacion').value = tipo;
+  document.getElementById('generador').scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleArea(chip) {
+  document.querySelectorAll('.area-chip').forEach(c => c.classList.remove('activo'));
+  chip.classList.add('activo');
+  const area = chip.textContent.replace(/^[^\s]+\s/, '');
+  const infoDiv = document.getElementById('area-info');
+  const infoAreas = {
+    'Comunicación': {
+      desc: 'El área de Comunicación contribuye al desarrollo del lenguaje oral y escrito. Los estudiantes aprenden a comunicarse en diferentes situaciones comunicativas, para distintos propósitos y con variadas intenciones.',
+      comp: '• Se comunica oralmente<br>• Lee diversos textos<br>• Escribe diversos textos<br>• Interactúa en lengua extranjera',
+      enf: '• Enfoque comunicativo<br>• Práctica social del lenguaje<br>• Situaciones comunicativas reales<br>• Pensamiento crítico'
+    },
+    'Matemática': {
+      desc: 'El área de Matemática busca desarrollar el pensamiento matemático a través de la resolución de problemas en contextos reales y significativos para los estudiantes.',
+      comp: '• Resuelve problemas de cantidad<br>• Resuelve problemas de regularidad<br>• Resuelve problemas de forma, movimiento y localización<br>• Resuelve problemas de gestión de datos',
+      enf: '• Enfoque centrado en resolución de problemas<br>• Contextos significativos<br>• Razonamiento matemático<br>• Comunicación matemática'
+    },
+    'Ciencia y Tecnología': {
+      desc: 'Promueve el desarrollo del pensamiento científico, la indagación y la alfabetización científica para comprender y actuar sobre la realidad.',
+      comp: '• Indaga científicamente<br>• Explica fenómenos naturales<br>• Diseña y construye soluciones tecnológicas',
+      enf: '• Enfoque de indagación científica<br>• Resolución de problemas tecnológicos<br>• Conciencia ambiental'
+    },
+    'Personal Social': {
+      desc: 'Contribuye al desarrollo de la identidad personal y cultural de los estudiantes, así como al ejercicio de la ciudadanía activa y democrática.',
+      comp: '• Construye su identidad<br>• Convive y participa democráticamente<br>• Construye interpretaciones históricas<br>• Gestiona responsablemente el espacio y el ambiente<br>• Gestiona responsablemente los recursos económicos',
+      enf: '• Enfoque de desarrollo personal<br>• Ciudadanía activa<br>• Pensamiento histórico'
+    }
+  };
+  const info = infoAreas[area] || { desc: `El área de ${area} desarrolla competencias específicas alineadas al CNEB para el desarrollo integral del estudiante peruano.`, comp: '• Consulta el CNEB para las competencias específicas de esta área', enf: '• Ver documento oficial CNEB-MINEDU' };
+  infoDiv.innerHTML = `
+    <h3 style="font-size:18px; margin-bottom:12px; color:var(--rojo);">${chip.textContent}</h3>
+    <p style="color:#555; font-size:14px; margin-bottom:16px;">${info.desc}</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:12px;">
+      <div style="background:var(--gris-claro); border-radius:8px; padding:14px;">
+        <strong style="font-size:13px; display:block; margin-bottom:6px;">✅ Competencias principales</strong>
+        <p style="font-size:13px; color:#666; line-height:1.6;">${info.comp}</p>
+      </div>
+      <div style="background:var(--gris-claro); border-radius:8px; padding:14px;">
+        <strong style="font-size:13px; display:block; margin-bottom:6px;">📚 Enfoques</strong>
+        <p style="font-size:13px; color:#666; line-height:1.6;">${info.enf}</p>
+      </div>
+    </div>
+    <button class="btn-primary" style="margin-top:16px; font-size:13px; padding:10px 22px;" onclick="document.getElementById('inp-area').value='${area}'; document.getElementById('generador').scrollIntoView();">⚡ Generar sesión de ${area}</button>
+  `;
+}
+
+function toggleFaq(el) {
+  const resp = el.nextElementSibling;
+  const chev = el.querySelector('.faq-chevron');
+  resp.classList.toggle('visible');
+  chev.classList.toggle('abierto');
+}
+
+function publicar() {
+  const nombre = document.getElementById('form-nombre').value.trim();
+  const mensaje = document.getElementById('form-mensaje').value.trim();
+  if (!nombre || !mensaje) { alert('Por favor completa tu nombre y mensaje.'); return; }
+  const iniciales = nombre.split(' ').map(p => p[0]).join('').substring(0,2).toUpperCase();
+  const colores = ['var(--rojo)', 'var(--verde)', '#8E44AD', '#2980B9', '#16A085'];
+  const color = colores[Math.floor(Math.random() * colores.length)];
+  const nuevoPost = document.createElement('div');
+  nuevoPost.className = 'post-item';
+  nuevoPost.innerHTML = `
+    <div class="post-header">
+      <div class="avatar" style="background:${color};">${iniciales}</div>
+      <div><div class="post-autor">${nombre}</div><div class="post-fecha">Ahora mismo</div></div>
+    </div>
+    <p class="post-texto">${mensaje}</p>
+  `;
+  document.getElementById('posts-lista').insertBefore(nuevoPost, document.getElementById('posts-lista').firstChild);
+  document.getElementById('form-nombre').value = '';
+  document.getElementById('form-mensaje').value = '';
+  alert('✅ ¡Experiencia publicada con éxito! Gracias por compartir con la comunidad docente.');
+}
+
+// Navegación activa al hacer scroll
+window.addEventListener('scroll', () => {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  let actual = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) actual = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + actual) a.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
